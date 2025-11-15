@@ -1,0 +1,6 @@
+# requirements.txt
+Flask
+graphene-flask
+pytest
+pytest-cov
+... # Другие ваши зависимости

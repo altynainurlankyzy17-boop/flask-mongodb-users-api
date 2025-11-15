@@ -1,0 +1,44 @@
+# .github/workflows/main.yml
+name: Python CI with Coverage
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.x'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt 
+
+    - name: Run tests and generate coverage reports 🧪
+      run: |
+        # 💡 Устанавливаем PYTHONPATH, чтобы CI мог найти app.py для импорта
+        export PYTHONPATH=$PWD
+        
+        # Запуск тестов и вывод сводки покрытия
+        pytest --cov=app --cov-report=term-missing
+        
+        # Генерация HTML-отчета
+        pytest --cov=app --cov-report=html
+
+    - name: Upload coverage HTML report as artifact 💾
+      uses: actions/upload-artifact@v4
+      with:
+        name: code-coverage-report
+        path: htmlcov/
+        retention-days: 7
