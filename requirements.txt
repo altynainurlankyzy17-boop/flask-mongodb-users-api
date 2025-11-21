@@ -1,6 +1,8 @@
-# requirements.txt
-Flask
-graphene-flask
+flask
+gunicorn
+python-dotenv
+flask-limiter
+flask-pymongo
+Flask-GraphQL
 pytest
 pytest-cov
-... # Другие ваши зависимости

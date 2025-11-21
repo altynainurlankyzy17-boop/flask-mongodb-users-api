@@ -93,6 +93,25 @@ def index():
 # @app.route("/login")
 # def login():
 #     return google.authorize_redirect(url_for('authorize', _external=True))
+from flask import Flask, jsonify
 
+app = Flask(__name__)
+
+@app.route('/')
+def hello_world():
+    return 'Hello from Flask in a Docker Container!'
+
+# Эндпоинт для Health Check
+@app.route('/health')
+def health_check():
+    # Возвращает статус 200 OK.
+    # В реальном приложении здесь можно проверять подключение к БД, кэшу и т.д.
+    return jsonify(status="UP", service="my-flask-app"), 200
+
+if __name__ == '__main__':
+    # Используем Gunicorn или другой WSGI-сервер в продакшене.
+    # Для простоты в этом примере, если запуск идет не через Gunicorn,
+    # мы просто запускаем встроенный сервер Flask.
+    app.run(host='0.0.0.0', port=5000)
 if __name__ == '__main__':
     app.run(debug=True)
